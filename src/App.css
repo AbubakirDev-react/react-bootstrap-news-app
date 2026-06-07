@@ -1,0 +1,16 @@
+.nav-link:hover{
+    color: orange;
+}
+.nav-link.active{
+    color: orange;
+}
+.nav-link:active{
+    color: orange;
+}
+.nav-link:focus{
+    color: orange;
+}
+.btn-orange, .btn-orange:hover{
+    background-color: orange;
+    color: #000;
+}
