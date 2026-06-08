@@ -1,17 +1,16 @@
-import { useState } from 'react'
-import './App.css'
+import React, { useState } from 'react'
+import Button from "@mui/material/Button"
 import Navbar from './components/Navbar'
+import ResponsiveAppBar from './components/Navbar2'
 import NewsBoard from './components/NewsBoard'
-import Navbar2 from './components/Navbar2'
-import SearchProvider from './context/SearchContext'
 
-function App() {
-  const [category,setCategory] = useState("general");
+const App = () => {
+  const [category,setCategory] = useState('general')
   return (
-    <SearchProvider >
+    <div clasName="App">
       <Navbar setCategory={setCategory}/>
-      <NewsBoard category={category}/>
-    </SearchProvider>
+       <NewsBoard category={category}/>
+    </div>
   )
 }
 

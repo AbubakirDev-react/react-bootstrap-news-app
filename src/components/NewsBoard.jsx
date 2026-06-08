@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import NewItem from './NewItem';
+import NewsItem from './NewsItem';
+import Box from '@mui/material/Box';
+import Grid from '@mui/material/Grid';
 
 const NewsBoard = ({category}) => {
   const [articles, setArticles] = useState([]);
@@ -15,17 +17,18 @@ const NewsBoard = ({category}) => {
         console.log(data);  // Debug uchun
         setArticles(data.articles || [])  // Agar articles bo'lmasa, bo'sh array
       })
-      .catch(error => console.error('Xatolik:', error));  // Xatolikni ushlash
+      .catch(error => console.error('Error:', error));  // Xatolikni ushlash
   }, [category])  // apiKey dependency ga qo'shildi
 
   return (
-    <div className='my-5'>
-      <h2 className='text-center'>Latest <span className='badge bg-danger'>News</span></h2>
-      {articles.length === 0 ? (
-        <p className='text-center'>Yuklanmoqda...</p>
+    <div className='mt-5 pt-5'>
+      <h2 className='text-center'>USA {category} News</h2>
+      <Grid container spacing={2}>
+          {articles.length === 0 ? (
+        <p className='text-center'>Loading...</p>
       ) : (
         articles.map((news, index) => {
-          return <NewItem 
+          return <NewsItem 
             key={index} 
             title={news.title} 
             description={news.description} 
@@ -33,8 +36,9 @@ const NewsBoard = ({category}) => {
             url={news.url}
           />
         })
-      )}  
-    </div>
+      )}
+      </Grid>
+      </div>
   )
 }
 

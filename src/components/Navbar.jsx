@@ -1,44 +1,106 @@
-import React, { useState } from 'react'
+import * as React from 'react';
+import PropTypes from 'prop-types';
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import CssBaseline from '@mui/material/CssBaseline';
+import Divider from '@mui/material/Divider';
+import Drawer from '@mui/material/Drawer';
+import IconButton from '@mui/material/IconButton';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import MenuIcon from '@mui/icons-material/Menu';
 
-const Navbar = ({setCategory}) => {
-  function active(){
-    
-  }
+const drawerWidth = 240;
+const navItems = ['Technology', 'General', 'Entertainment', 'Sports', 'Health', 'Science', 'Business'];
+
+const Navbar = ({ setCategory, window }) => {
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+  
+  const handleDrawerToggle = () => {
+    setMobileOpen((prevState) => !prevState);
+  };
+  
+  const drawer = (
+    <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
+      <Typography variant='h6' sx={{ my: 2 }}>
+        NewsMag
+      </Typography>
+      <Divider />
+      <List>
+        {navItems.map((item) => (
+          <ListItem key={item} disablePadding>
+            <ListItemButton sx={{ textAlign: 'center' }} onClick={() => setCategory(item)}>
+              <ListItemText primary={item} />
+            </ListItemButton>
+          </ListItem>
+        ))}
+      </List>
+    </Box>
+  );
+  
+  const container = window !== undefined ? () => window().document.body : undefined;
+
   return (
-    <nav className="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
-  <div className="container">
-    <a className="navbar-brand" href="#"><span className='badge bg-light text-dark fs-4'>NewsMag</span></a>
-    <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span className="navbar-toggler-icon"></span>
-    </button>
-    <div className="collapse navbar-collapse" id="navbarNav">
-      <ul className="navbar-nav">
-        <li className="nav-item">
-          <a className="nav-link" aria-current="page" href="#" onClick={()=>setCategory("technology")} >Technology</a>
-        </li>
-        <li className="nav-item">
-          <a className="nav-link" aria-current="page" href="#" onClick={()=>setCategory("business")} >Business</a>
-        </li>
-        <li className="nav-item">
-          <a className="nav-link" aria-current="page" href="#" onClick={()=>setCategory("entertainment")} >Entertainment</a>
-        </li>
-        <li className="nav-item">
-          <a className="nav-link" aria-current="page" href="#" onClick={()=>setCategory("general")} >General</a>
-        </li>
-        <li className="nav-item">
-          <a className="nav-link" aria-current="page" href="#" onClick={()=>setCategory("health")} >Health</a>
-        </li>
-        <li className="nav-item">
-          <a className="nav-link" aria-current="page" href="#" onClick={()=>setCategory("science")} >Science</a>
-        </li>
-        <li className="nav-item">
-          <a className="nav-link" aria-current="page" href="#" onClick={()=>setCategory("sport")} >Sports</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
-  )
+    <Box sx={{ display: 'flex' }}>
+      <CssBaseline />
+      <AppBar component="nav" color='primary'>
+        <Toolbar>
+          <IconButton
+            color='inherit'
+            aria-label='open drawer'
+            edge="start"
+            onClick={handleDrawerToggle}
+            sx={{ mr: 2, display: { sm: 'none' } }}
+          >
+            <MenuIcon />
+          </IconButton>
+          <Typography 
+            variant="h6" 
+            component="div" 
+            sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' } }}
+          >
+            NewsMag
+          </Typography>
+          <Box sx={{ display: { xs:'none',sm: "none", md: 'block' } }}>
+            {navItems.map((item) => (
+              <Button 
+                key={item} 
+                sx={{ color: "#fff" }}
+                onClick={() => setCategory(item)}
+              >
+                {item}
+              </Button>
+            ))}
+          </Box>
+        </Toolbar>
+      </AppBar>
+      <nav>
+        <Drawer
+          container={container}
+          variant='temporary'
+          open={mobileOpen}
+          onClose={handleDrawerToggle}
+          ModalProps={{ keepMounted: true }}
+          sx={{
+            display: { xs: 'block', sm: "none" },
+            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
+          }}
+        >
+          {drawer}
+        </Drawer>
+      </nav>
+    </Box>
+  );
 }
 
-export default Navbar
+Navbar.propTypes = {
+  setCategory: PropTypes.func.isRequired,
+  window: PropTypes.func,
+};
+
+export default Navbar;
