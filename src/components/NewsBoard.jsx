@@ -50,7 +50,7 @@ const NewsBoard = ({category,searchType,query }) => {
 
   return (
     <div className='mt-5 pt-5'>
-      <h2 className='text-center'>USA  {query?query:category} News</h2>
+      <h2 className='text-center text-capitalize'> {query?query:(<span>USA {category}</span>)} News</h2>
       <Grid container spacing={2}>
           {articles.length === 0 ? (
         <p className='text-center'>Loading...</p>

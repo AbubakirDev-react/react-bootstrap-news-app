@@ -63,7 +63,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 }));
 
 
-const Navbar = ({ setCategory, window,setSearchType,setQuery,setDebouncedQuery }) => {
+const Navbar = ({ setCategory, window,setSearchType,setQuery }) => {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   
   const handleDrawerToggle = () => {
@@ -105,12 +105,12 @@ const Navbar = ({ setCategory, window,setSearchType,setQuery,setDebouncedQuery }
       <AppBar component="nav" color='primary'>
         <Toolbar>
           <IconButton
-            color='inherit'
-            aria-label='open drawer'
-            edge="start"
-            onClick={handleDrawerToggle}
-            sx={{ mr: 2, display: { sm: 'none' } }}
-          >
+  color='inherit'
+  aria-label='open drawer'
+  edge="start"
+  onClick={handleDrawerToggle}
+  sx={{ mr: 2, display: { xs: 'block', md:"none" } }}
+>
             <MenuIcon />
           </IconButton>
           <Typography 
@@ -147,16 +147,19 @@ const Navbar = ({ setCategory, window,setSearchType,setQuery,setDebouncedQuery }
       </AppBar>
       <nav>
         <Drawer
-          container={container}
-          variant='temporary'
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          ModalProps={{ keepMounted: true }}
-          sx={{
-            display: { xs: 'block', sm: "none" },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
-          }}
-        >
+  container={container}
+  variant='temporary'
+  open={mobileOpen}
+  onClose={handleDrawerToggle}
+  ModalProps={{ keepMounted: true }}
+  sx={{
+    display: { xs: 'block', md: "none" },
+    '& .MuiDrawer-paper': {
+      boxSizing: 'border-box',
+      width: drawerWidth
+    },
+  }}
+>
           {drawer}
         </Drawer>
       </nav>
