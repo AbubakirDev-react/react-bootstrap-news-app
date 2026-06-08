@@ -6,10 +6,13 @@ import NewsBoard from './components/NewsBoard'
 
 const App = () => {
   const [category,setCategory] = useState('general')
+  const [searchType,setSearchType] = useState(null)
+  const [query,setQuery] = useState('');
+
   return (
     <div clasName="App">
-      <Navbar setCategory={setCategory}/>
-       <NewsBoard category={category}/>
+      <Navbar setCategory={setCategory}  setSearchType={setSearchType} setQuery={setQuery}/>
+       <NewsBoard category={category} searchType={searchType} query={query} />
     </div>
   )
 }

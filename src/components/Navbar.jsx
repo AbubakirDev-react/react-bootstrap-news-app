@@ -14,17 +14,62 @@ import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import MenuIcon from '@mui/icons-material/Menu';
+import SearchIcon from '@mui/icons-material/Search';
+import { styled, alpha } from '@mui/material/styles';
+import InputBase from '@mui/material/InputBase';
 
 const drawerWidth = 240;
 const navItems = ['Technology', 'General', 'Entertainment', 'Sports', 'Health', 'Science', 'Business'];
 
-const Navbar = ({ setCategory, window }) => {
+
+  const Search = styled('div')(({ theme }) => ({
+  position: 'relative',
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: alpha(theme.palette.common.white, 0.15),
+  '&:hover': {
+    backgroundColor: alpha(theme.palette.common.white, 0.25),
+  },
+  marginRight: theme.spacing(2),
+  marginLeft: 0,
+  width: '100%',
+  [theme.breakpoints.up('sm')]: {
+    marginLeft: theme.spacing(3),
+    width: 'auto',
+  },
+}));
+
+const SearchIconWrapper = styled('div')(({ theme }) => ({
+  padding: theme.spacing(0, 2),
+  height: '100%',
+  position: 'absolute',
+  pointerEvents: 'none',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+}));
+
+const StyledInputBase = styled(InputBase)(({ theme }) => ({
+  color: 'inherit',
+  '& .MuiInputBase-input': {
+    padding: theme.spacing(1, 1, 1, 0),
+    // vertical padding + font size from searchIcon
+    paddingLeft: `calc(1em + ${theme.spacing(4)})`,
+    transition: theme.transitions.create('width'),
+    width: '100%',
+    [theme.breakpoints.up('md')]: {
+      width: '20ch',
+    },
+  },
+}));
+
+
+const Navbar = ({ setCategory, window,setSearchType,setQuery,setDebouncedQuery }) => {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   
   const handleDrawerToggle = () => {
     setMobileOpen((prevState) => !prevState);
   };
-  
+
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
       <Typography variant='h6' sx={{ my: 2 }}>
@@ -34,7 +79,7 @@ const Navbar = ({ setCategory, window }) => {
       <List>
         {navItems.map((item) => (
           <ListItem key={item} disablePadding>
-            <ListItemButton sx={{ textAlign: 'center' }} onClick={() => setCategory(item)}>
+            <ListItemButton sx={{ textAlign: 'center' }} onClick={()=>categorySeach(item)}>
               <ListItemText primary={item} />
             </ListItemButton>
           </ListItem>
@@ -42,9 +87,18 @@ const Navbar = ({ setCategory, window }) => {
       </List>
     </Box>
   );
+  function categorySeach(item){
+    setCategory(item)
+    setSearchType('category')
+  }
   
   const container = window !== undefined ? () => window().document.body : undefined;
 
+  function searchHandler(event){
+    setSearchType('query')
+    setQuery(event.target.value)
+    console.log(event.target.value)
+  }
   return (
     <Box sx={{ display: 'flex' }}>
       <CssBaseline />
@@ -66,18 +120,30 @@ const Navbar = ({ setCategory, window }) => {
           >
             NewsMag
           </Typography>
+          
           <Box sx={{ display: { xs:'none',sm: "none", md: 'block' } }}>
             {navItems.map((item) => (
               <Button 
                 key={item} 
                 sx={{ color: "#fff" }}
-                onClick={() => setCategory(item)}
+                onClick={()=>categorySeach(item)}
               >
                 {item}
               </Button>
             ))}
           </Box>
+        <Search>
+            <SearchIconWrapper>
+              <SearchIcon />
+            </SearchIconWrapper>
+            <StyledInputBase
+              placeholder="Search…"
+              inputProps={{ 'aria-label': 'search' }}
+              onChange={(e)=>searchHandler(e)}
+            />
+          </Search>
         </Toolbar>
+        
       </AppBar>
       <nav>
         <Drawer
